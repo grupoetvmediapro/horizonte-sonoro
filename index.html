@@ -217,5 +217,27 @@
       Música que inspira tu alma.
     </footer>
   </div>
+<script id="anuncios-imagen-obligatoria">
+(function () {
+  function revisar() {
+    document.querySelectorAll('#anuncios article').forEach(function (card) {
+      var imgs = Array.from(card.querySelectorAll('img'));
+      function comprobar() {
+        if (!imgs.length || imgs.every(function (img) { return img.complete && img.naturalWidth === 0; })) {
+          card.style.display = 'none';
+        }
+      }
+      imgs.forEach(function (img) {
+        img.addEventListener('error', comprobar);
+        img.addEventListener('load', comprobar);
+        img.loading = 'eager';
+      });
+      comprobar();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revisar);
+  else revisar();
+})();
+</script>
 </body>
 </html>
