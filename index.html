@@ -53,14 +53,80 @@
 #anuncios time, #anuncios a { color: #ffd28a; font-weight: 700; }
 #anuncios a { display: inline-block; margin-top: .4rem; text-decoration: underline; text-underline-offset: .22em; }
 </style>
+<style id="etv-portada">
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{--acento:#ffb365;--luz:#264566;background:radial-gradient(ellipse 75vw 650px at 85% 0,var(--luz),transparent),#081528;color:#f6f9ff;font-family:system-ui,sans-serif;overflow-wrap:anywhere;margin:0;padding:0;display:block}
+body main,body .shell{max-width:1100px;width:100%;margin:auto;padding:0 clamp(16px,4vw,48px) 36px;background:none;border:0;box-shadow:none;border-radius:0}
+body .shell main{padding:0}
+body header,body .shell .hero{background:none;padding:0;margin:0;border:0;display:block;text-align:left}
+body header{max-width:1100px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+body main header{padding:0}
+.etv-intro{display:grid;grid-template-columns:minmax(0,1fr) 26%;align-items:center;gap:6%;padding:clamp(28px,5vw,62px) 0 28px}
+.etv-text{min-width:0}
+.etv-kicker{display:flex;align-items:center;gap:10px;color:var(--acento);font-size:.75rem;letter-spacing:.16em;font-weight:750;text-transform:uppercase}
+.etv-kicker:before{content:"";height:3px;width:32px;background:currentColor}
+body .etv-intro h1{font-size:clamp(2.35rem,5.3vw,4.35rem);line-height:1.04;letter-spacing:-.05em;color:white;margin:14px 0;text-wrap:balance}
+.etv-intro h1 span{display:inline;color:var(--acento)}
+body .etv-text>p{font-size:clamp(1rem,1.8vw,1.18rem);line-height:1.5;color:#d4e5f4;margin:0 0 1.2rem}
+body .etv-intro .logo-marca,body .etv-intro .brand{width:100%;max-width:230px;justify-self:center;margin:0;filter:drop-shadow(0 10px 26px #0004)}
+.etv-intro .brand{background:#fff;border-radius:50%;padding:10%;aspect-ratio:1}
+body .etv-text .actions{justify-content:flex-start;margin:0}
+body .etv-text .button,body .etv-text #radio-toggle{background:var(--acento);color:#06172b;border-radius:12px;padding:14px 22px;margin:0;width:fit-content;max-width:100%;font-size:1rem;cursor:pointer}
+.etv-text .secondary{text-decoration:none}
+.etv-text .guia-radio{margin-top:16px;font-size:.95rem;color:#cde2ec}
+.etv-text .guia-radio small{color:var(--acento)}
+.etv-text .player{margin:0;padding:16px;background:#102840}
+.etv-text .player a{font-size:.9rem}
+.etv-part{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;border:1px solid #ffffff29;background:#122940;border-radius:16px;text-align:left;margin:0 auto 24px}
+.etv-part strong{display:block;color:white;font-size:1.18rem;line-height:1.3}
+.etv-part p{margin:5px 0 0;color:#ccdeef;font-size:.95rem;line-height:1.5}
+.etv-part a{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:44px;border:1px solid var(--acento);color:var(--acento);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:10px}
+.etv-part a:hover{background:var(--acento);color:#081528}
+body nav,body nav.top{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 22px;padding:12px 0;border-block:1px solid #ffffff24}
+body nav a,body nav.top a{display:inline-flex;align-items:center;min-height:42px;font-size:.94rem;color:#e3effb;text-decoration:none;padding:8px 12px;border:0;border-radius:9px}
+body nav a:hover,body nav.top a:hover{background:#ffffff18;color:var(--acento)}
+body :focus-visible{outline:3px solid var(--acento);outline-offset:4px}
+body main>section:not(.hero){margin-block:24px}
+body main>section>h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.025em;line-height:1.22;text-wrap:balance}
+body main img,body video,body audio{max-width:100%}
+body main>section>p>a:not([class]){color:#b4e8ff}
+body main nav a:not([class]){color:#e3effb}
+body main .etv-part a:not([class]){color:var(--acento)}
+body main .etv-part a:not([class]):hover{color:#081528}
+body .film-row{max-width:none}
+body .film-row img{border-radius:14px}
+body #agenda-breve a{border:1px solid #ffffff24;overflow:hidden}
+body #agenda-breve img{height:185px}
+.etv-menu{margin:16px auto;text-align:left}
+.etv-menu summary{cursor:pointer;color:var(--acento);padding:12px 0;font-weight:700}
+.etv-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.etv-count{text-align:center;font-size:.9rem}
+@media(max-width:700px){
+.etv-intro{display:block;position:relative;padding:22px 0}
+body .etv-intro .logo-marca,body .etv-intro .brand{position:absolute;top:20px;right:0;width:64px;padding:0}
+body .etv-intro .brand{padding:6px}
+.etv-kicker{min-height:30px;font-size:.65rem;letter-spacing:.1em;margin-right:68px}
+.etv-kicker:before{width:16px}
+body .etv-intro h1{margin:6px 68px 16px 0;font-size:clamp(1.85rem,7.8vw,2.55rem)}
+.etv-part{display:block;padding:16px}
+.etv-part a{margin-top:14px;width:100%}
+body nav,body nav.top{gap:2px}
+body nav a,body nav.top a{font-size:.88rem;padding:8px}
+body .etv-text .actions a{font-size:.92rem;padding:12px}
+body .etv-text #radio-toggle{width:100%}
+body main .grid{grid-template-columns:1fr}
+body .etv-text .player{padding:12px}
+body .etv-text audio{min-width:0}
+}
+</style>
 </head>
 <body>
   <div class="shell">
-    <nav class="top" aria-label="Navegación"><a href="#programas-podcast">Programas y pódcast</a><a href="#nuestra-mision">Nuestra misión</a><a href="#donaciones">Donaciones</a><a href="https://calabuigcocinero-collab.github.io/manantial-fm/">Manantial FM</a><a href="https://bcngospelchannel.com/">BCN Gospel Channel</a><a href="https://live1.ovalcast.com/broadcaster/bcngospeltv/live/player" target="_blank" rel="noopener">BCN Gospel en directo</a><a href="#anuncios">Anuncios</a><a href="#noticias">Noticias</a></nav>
+    
     <main>
     <section class="hero" aria-label="Horizonte Sonoro Radio">
-      <div>
-        <h1>Horizonte Sonoro <span>Radio</span></h1>
+      <div class="etv-intro"><div class="etv-text"><div class="etv-kicker">ETV Media Pro · Radio</div><h1>Horizonte Sonoro <span>Radio</span></h1>
         <p>Góspel 24/7 en inglés y en español. Coros, grandes voces y clásicos del góspel.</p>
         <section class="player" aria-labelledby="en-directo">
           <h2 id="en-directo">Escuchar en directo</h2>
@@ -69,13 +135,10 @@
             Tu navegador no admite el reproductor de audio.
           </audio>
           <a href="https://s3.citrus3.com:2000/public/manantialbrfm" target="_blank" rel="noopener noreferrer">Abrir reproductor de Citrus3</a>
-          <p class="caption"><strong>Visitas acumuladas a la web</strong><br>
-            <img src="https://hits.sh/grupoetvmediapro.github.io/horizonte-sonoro.svg?view=total&amp;label=Visitas&amp;color=126c9c" alt="Recuento no disponible" referrerpolicy="no-referrer">
-          </p>
+          
         </section>
       </div>
-      <div class="brand"><img src="./logo.webp" alt="Logo oficial de Horizonte Sonoro Radio" width="720" height="720" fetchpriority="high"></div>
-    </section>
+      <div class="brand"><img src="./logo.webp" alt="Logo oficial de Horizonte Sonoro Radio" width="720" height="720" fetchpriority="high"></div></div></section><aside class="etv-part" aria-label="Participa con nosotros"><div><strong>¿Cantas en un coro de góspel?</strong><p>Envíanos el nombre de tu coro, de dónde sois y un enlace para escucharos.</p></div><a href="mailto:etvmediapro@gmail.com?subject=Participaci%C3%B3n%20en%20Horizonte%20Sonoro%20Radio">Presentar mi coro ↗</a></aside><nav class="top" aria-label="Navegación"><a href="#programas-podcast">Programas y pódcast</a><a href="#nuestra-mision">Nuestra misión</a><a href="#donaciones">Donaciones</a><a href="https://grupoetvmediapro.github.io/manantialfm/">Manantial FM</a><a href="https://grupoetvmediapro.github.io/bcngospelchannel/">BCN Gospel Channel</a><a href="https://live1.ovalcast.com/broadcaster/bcngospeltv/live/player" target="_blank" rel="noopener">BCN Gospel en directo</a><a href="#anuncios">Anuncios</a><a href="#noticias">Noticias</a></nav>
     <section class="programs" id="programas-podcast" aria-labelledby="programas-podcast-titulo">
       <h2 id="programas-podcast-titulo">Programas y pódcast</h2><article id="radio-rosalba" class="founder program-card"><figure style="margin:0"><img loading="lazy" decoding="async" src="./imagenes-fichas/una-hora-en-radio-con-la-pastora-rosalba-toquica-castro.webp" alt="Pastora Rosalba Toquica Castro y ministerio Caminando en el Sendero de Jesús" style="display:block;width:100%;height:auto;max-height:320px;object-fit:contain"><img loading="lazy" decoding="async" src="./imagenes-fichas/ministerio-internacional-caminando-en-el-sendero-de-jesus.svg" alt="Logotipo oficial del ministerio" style="display:block;width:100%;max-width:180px;height:150px;object-fit:contain;margin:8px auto"></figure><div><p><strong>Próximamente</strong> · Horario por confirmar.</p><h3>Una hora en radio con la pastora Rosalba Toquica Castro</h3><p>Ministerio Internacional Caminando en el Sendero de Jesús — Concilio de España, sede nacional en Barcelona. Un espacio de reflexión bíblica y esperanza.</p></div></article>
       <section class="founder program-card" id="leyendas-del-gospel" aria-labelledby="leyendas-titulo">
@@ -308,7 +371,9 @@
 </div>
 </section>
 <section id="noticias" aria-labelledby="noticias-titulo" style="margin:2.5rem 0"><h2 id="noticias-titulo">Noticias</h2><article id="ferede-coordinacion-2026" style="max-width:680px;margin:1rem auto;text-align:left;border:1px solid #ffffff38;border-radius:1rem;overflow:hidden"><figure style="margin:0"><img src="https://actualidadevangelica.es/wp-content/uploads/2026/11/comision-coordinacion-2-1024x695.jpg" alt="Comisión de Coordinación de FEREDE" loading="lazy" decoding="async" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#081a2e"></figure><div style="padding:1.2rem"><time datetime="2026-11-16">16 de noviembre de 2026</time><h3>FEREDE aborda un código ético para ministros de culto</h3><p>La Comisión de Coordinación de la Federación de Entidades Religiosas Evangélicas de España revisó el trabajo del año, trató la incorporación de nuevas entidades y avanzó en la preparación del Congreso Evangélico de Barcelona de 2027. También debatió una propuesta de código ético para ministros de culto.</p><a href="https://actualidadevangelica.es/ferede-celebra-la-26-o-reunion-de-su-comision-de-coordinacion/">Leer la noticia en Actualidad Evangélica</a></div></article></section></main>
-    <footer>
+    <footer><p class="etv-count"><strong>Visitas acumuladas a la web</strong><br>
+            <img src="https://hits.sh/grupoetvmediapro.github.io/horizonte-sonoro.svg?view=total&amp;label=Visitas&amp;color=126c9c" alt="Recuento no disponible" referrerpolicy="no-referrer">
+          </p>
       Música que inspira tu alma.
     </footer>
   </div>
